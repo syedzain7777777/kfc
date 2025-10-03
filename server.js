@@ -8,16 +8,13 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// PostgreSQL connection
 const pool = new Pool({
-  user: "syed_zain_user",
-  host: "dpg-d3feb0vdiees73fohu7g-a.singapore-postgres.render.com",
-  database: "syed_zain",
-  password: "fxjmHzfrJDD3VPTwRedF8rUn21sOKhwM",
-  port: 5432,
-  ssl: {
-    rejectUnauthorized: false, // Required for Render
-  },
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASS,
+  port: process.env.DB_PORT,
+  ssl: { rejectUnauthorized: false }, // required for Render Postgres
 });
 
 // Test DB connection endpoint
